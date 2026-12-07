@@ -89,7 +89,7 @@ export function InfoCard(props) {
               : 'cursor-pointer'
           } justify-center items-center flex dark:text-gray-100 transform transition-all duration-200`}>
           <LazyImage
-            src={siteInfo?.icon}
+            src='/brand/earthran-avatar.svg'
             className='rounded-full'
             width={useBlurAvatar ? 100 : 28}
             height={useBlurAvatar ? 100 : 28}
@@ -99,6 +99,7 @@ export function InfoCard(props) {
       </div>
 
       <h2 className='text-3xl font-extrabold mt-3'>{siteConfig('AUTHOR')}</h2>
+      <p className='text-sm my-3'>{siteConfig('BIO')}</p>
 
       {/* 公告栏 */}
       <Announcement post={notice} style={{ color: 'white !important' }} />
