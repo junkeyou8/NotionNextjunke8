@@ -15,8 +15,8 @@ const CONFIG = {
   HEO_COLOR_CARD: '#ffffff',
   HEO_COLOR_CARD_DARK: '#192923',
   HEO_COLOR_CARD_MUTED: '#E8F0EA',
-  HEO_COLOR_BORDER: '#065F46',
-  HEO_COLOR_BORDER_DARK: '#047857',
+  HEO_COLOR_BORDER: '#DCE6DF',
+  HEO_COLOR_BORDER_DARK: '#30463D',
   HEO_COLOR_TEXT: '#111827',
   HEO_COLOR_TEXT_SECONDARY: '#4b5563',
 
@@ -61,14 +61,14 @@ const CONFIG = {
   HEO_INFOCARD_GREETINGS: ['你好！我是', '探索技术，记录成长', '保持好奇，持续行动'],
 
   // 个人资料底部按钮
-  HEO_INFO_CARD_URL1: '/about',
+  HEO_INFO_CARD_URL1: '',
   HEO_INFO_CARD_ICON1: 'fas fa-user',
   HEO_INFO_CARD_URL2: '',
   HEO_INFO_CARD_ICON2: 'fab fa-github',
   HEO_INFO_CARD_ICON_ORCID: 'fab fa-orcid',
   HEO_INFO_CARD_ICON_CSDN: 'fab fa-csdn',
   HEO_INFO_CARD_ICON_JUEJIN: 'fab fa-juejin',
-  HEO_INFO_CARD_URL3: '/archive',
+  HEO_INFO_CARD_URL3: '/about',
   HEO_INFO_CARD_TEXT3: '了解更多',
 
   // 用户技能图标
