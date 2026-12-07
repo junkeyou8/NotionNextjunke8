@@ -66,7 +66,7 @@ const SEO = props => {
   }
   const TITLE = siteConfig('TITLE')
   const title = meta?.title || TITLE
-  const description = meta?.description || `${siteInfo?.description}`
+  const description = meta?.description || '探索未知，记录所见。分享技术、人工智能、创业出海与生活思考。'
   const type = meta?.type === 'Post' ? 'article' : meta?.type || 'website'
   const ENABLE_RSS = siteConfig('ENABLE_RSS')
   // 订阅文件的绝对地址，与 lib/utils/rss.js 的静态输出路径保持一致
@@ -83,7 +83,7 @@ const SEO = props => {
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
-  const favicon = siteConfig('BLOG_FAVICON')
+  const favicon = '/brand/earthran-avatar.svg'
   const BACKGROUND_DARK = siteConfig('BACKGROUND_DARK', '', NOTION_CONFIG)
 
   const SEO_BAIDU_SITE_VERIFICATION = siteConfig(
@@ -98,7 +98,6 @@ const SEO = props => {
     NOTION_CONFIG
   )
 
-  const BLOG_FAVICON = siteConfig('BLOG_FAVICON', null, NOTION_CONFIG)
   const pwaEnabled = siteConfig('PWA_ENABLE', false, NOTION_CONFIG)
   const pwaConfig = pwaEnabled
     ? getPwaConfig({ siteInfo, notionConfig: NOTION_CONFIG })
@@ -201,7 +200,7 @@ const SEO = props => {
       <meta property='og:image:width' content='1200' />
       <meta property='og:image:height' content='630' />
       <meta property='og:image:alt' content={title} />
-      <meta property='og:site_name' content={siteConfig('TITLE')} />
+      <meta property='og:site_name' content='Earthran' />
       <meta property='og:type' content={type} />
 
       {/* Twitter Card 元数据 */}
@@ -215,7 +214,6 @@ const SEO = props => {
       <meta name='twitter:image' content={image} />
       <meta name='twitter:image:alt' content={title} />
 
-      <link rel='icon' href={BLOG_FAVICON} />
 
       {COMMENT_WEBMENTION_ENABLE && (
         <>
@@ -397,14 +395,15 @@ const getIsoTime = value => {
  * @param {*} router
  */
 const getSEOMeta = (props, router, locale) => {
-  const { post, siteInfo, tag, category, page } = props
+  const { post, tag, category, page } = props
+  const siteInfo = { ...props.siteInfo, title: 'Earthran', description: '探索未知，记录所见。分享技术、人工智能、创业出海与生活思考。' }
   const keyword = router?.query?.s
 
   const TITLE = siteConfig('TITLE')
   switch (router.route) {
     case '/':
       return {
-        title: `${siteInfo?.title} | ${siteInfo?.description}`,
+        title: 'Earthran · JunKe 的个人博客',
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: '',

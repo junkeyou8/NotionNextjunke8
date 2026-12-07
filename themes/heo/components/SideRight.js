@@ -1,6 +1,5 @@
 import Live2D from '@/components/Live2D'
 import dynamic from 'next/dynamic'
-import { AnalyticsCard } from './AnalyticsCard'
 import Card from './Card'
 import Catalog from './Catalog'
 import { InfoCard } from './InfoCard'
@@ -63,14 +62,9 @@ export default function SideRight(props) {
         <Live2D />
 
         {/* 标签和成绩 */}
-        <Card
-          className={
-            'bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)] dark:text-white hover:border-[var(--heo-color-border)] dark:hover:border-[var(--heo-color-border-dark)] duration-200'
-          }>
+        {sortedTags.length > 0 && <Card className='bg-[var(--heo-color-card)] dark:bg-[var(--heo-color-card-dark)]'>
           <TagGroups tags={sortedTags} currentTag={currentTag} />
-          <hr className='mx-1 flex border-dashed relative my-4' />
-          <AnalyticsCard {...props} />
-        </Card>
+        </Card>}
       </div>
     </div>
   )
