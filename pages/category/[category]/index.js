@@ -18,7 +18,7 @@ export async function getStaticProps({ params: { category }, locale }) {
   let props = await fetchGlobalAllData({ from, locale })
 
   // 过滤状态
-  props.posts = props.allPages?.filter(
+  props.posts = (props.allPages || []).filter(
     page => page.type === 'Post' && page.status === 'Published'
   )
   // 处理过滤
@@ -67,6 +67,6 @@ export async function getStaticPaths() {
     paths: categories.map(category => ({
       params: { category: category?.name }
     })),
-    fallback: true
+    fallback: 'blocking'
   }
 }

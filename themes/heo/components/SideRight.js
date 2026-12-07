@@ -50,12 +50,12 @@ export default function SideRight(props) {
         </div>
 
         {/* 最新文章列表 */}
-        <div
+        {!!props.latestPosts?.length && <div
           className={
             'border wow fadeInUp  hover:border-[var(--heo-color-border)] dark:hover:border-[var(--heo-color-border-dark)] duration-200 dark:border-gray-700 dark:bg-[var(--heo-color-card-dark)] dark:text-white rounded-xl lg:p-6 p-4 hidden lg:block bg-[var(--heo-color-card)]'
           }>
           <LatestPostsGroupMini {...props} />
-        </div>
+        </div>}
 
         {rightAreaSlot}
 

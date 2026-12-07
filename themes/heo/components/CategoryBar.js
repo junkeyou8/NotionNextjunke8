@@ -1,4 +1,5 @@
 import { ChevronDoubleLeft, ChevronDoubleRight } from '@/components/HeroIcons'
+import { earthranMenu } from '../earthran-menu'
 import { useGlobal } from '@/lib/global'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
@@ -10,7 +11,8 @@ import { useRef, useState } from 'react'
  * @returns
  */
 export default function CategoryBar(props) {
-  const { categoryOptions, border = true } = props
+  const { border = true } = props
+  const categoryOptions = earthranMenu.filter(item => item.href.startsWith('/category/')).map(item => ({ name: item.name }))
   const { locale } = useGlobal()
   const [scrollRight, setScrollRight] = useState(false)
   // 创建一个ref引用
@@ -73,7 +75,7 @@ export default function CategoryBar(props) {
 const MenuItem = ({ href, name }) => {
   const router = useRouter()
   const { category } = router.query
-  const selected = category === name
+  const selected = category === name || (href === '/' && router.pathname === '/')
   return (
     <div
       className={`whitespace-nowrap mr-2 duration-200 transition-all font-bold px-2 py-0.5 rounded-md text-gray-900 dark:text-white hover:text-[var(--heo-color-primary-text)] hover:bg-[var(--heo-color-primary)] dark:hover:bg-[var(--heo-color-accent)] ${selected ? 'text-[var(--heo-color-primary-text)] bg-[var(--heo-color-primary)] dark:bg-[var(--heo-color-accent)]' : ''}`}>

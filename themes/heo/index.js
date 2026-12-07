@@ -41,6 +41,7 @@ import { PostLock } from './components/PostLock'
 import PostRecommend from './components/PostRecommend'
 import SearchNav from './components/SearchNav'
 import SideRight from './components/SideRight'
+import { earthranMenu } from './earthran-menu'
 import CONFIG from './config'
 import { Style } from './style'
 import AISummary from '@/components/AISummary'
@@ -109,7 +110,7 @@ const LayoutBase = props => {
         <div
           id='container-inner'
           className={`${HEO_HERO_BODY_REVERSE ? 'flex-row-reverse' : ''} w-full mx-auto lg:flex justify-center relative z-10`}>
-          <div className={`w-full h-auto ${className || ''}`}>
+          <div className={`w-full min-w-0 h-auto ${className || ''}`}>
             {/* 主区上部嵌入 */}
             {slotTop}
             {children}
@@ -414,7 +415,7 @@ const Layout404 = props => {
  * @returns
  */
 const LayoutCategoryIndex = props => {
-  const { categoryOptions } = props
+  const categoryOptions = earthranMenu.filter(item => item.href.startsWith('/category/')).map(item => ({ name: item.name, count: props.categoryOptions?.find(c => c.name === item.name)?.count || 0 }))
   const { locale } = useGlobal()
 
   return (
@@ -424,7 +425,7 @@ const LayoutCategoryIndex = props => {
       </div>
       <div
         id='category-list'
-        className='duration-200 flex flex-wrap m-10 justify-center'>
+        className='duration-200 flex flex-wrap gap-2 my-6 justify-center'>
         {categoryOptions?.map(category => {
           return (
             <SmartLink
